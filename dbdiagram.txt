@@ -1,0 +1,245 @@
+// Database Diagram for dbdiagram.io
+// Generated from Laravel Migrations
+
+Table users {
+  id bigint [pk, increment]
+  nombre varchar(100)
+  apellido varchar(100)
+  email varchar(120) [unique]
+  email_verified_at timestamp
+  password varchar(255)
+  activo boolean [default: true]
+  last_login timestamp
+  remember_token varchar(100)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table contratos {
+  id bigint [pk, increment]
+  contratista_id bigint [ref: > users.id]
+  nombre varchar(200)
+  valor decimal(15,2)
+  descripcion text
+  archivo_contrato varchar(255)
+  estado enum('borrador','pendiente_aprobacion','aprobado','rechazado','en_ejecucion','finalizado') [default: 'borrador']
+  motivo_rechazo text
+  supervisor_id bigint [ref: > users.id]
+  fecha_aprobacion timestamp
+  fecha_rechazo timestamp
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table actividades {
+  id bigint [pk, increment]
+  contrato_id bigint [ref: > contratos.id]
+  nombre varchar(200)
+  descripcion text
+  fecha_limite date
+  estado enum('pendiente','en_progreso','completada_pendiente_validacion','aprobada','rechazada') [default: 'pendiente']
+  archivo_evidencia varchar(255)
+  observaciones_supervisor text
+  creado_por bigint [ref: > users.id]
+  fecha_completada timestamp
+  fecha_aprobada timestamp
+  fecha_rechazada timestamp
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table cuentas_cobro {
+  id bigint [pk, increment]
+  contrato_id bigint [ref: > contratos.id]
+  actividad_id bigint [ref: > actividades.id]
+  contratista_id bigint [ref: > users.id]
+  numero_cuenta varchar(50) [unique]
+  nombre varchar(200)
+  descripcion text
+  valor decimal(15,2)
+  archivo_evidencia varchar(255)
+  archivo_informe_cumplimiento varchar(255)
+  estado enum('pendiente_supervisor','aprobada_supervisor','rechazada_supervisor','pendiente_tesoreria','pendiente_alcalde','aprobada_alcalde','pagada','cuenta_por_pagar') [default: 'pendiente_supervisor']
+  motivo_rechazo text
+  supervisor_id bigint [ref: > users.id]
+  fecha_aprobacion_supervisor timestamp
+  fecha_rechazo_supervisor timestamp
+  fecha_aprobacion_alcalde timestamp
+  fecha_pago timestamp
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table ordenes_pago {
+  id bigint [pk, increment]
+  cuenta_cobro_id bigint [ref: > cuentas_cobro.id]
+  numero_orden varchar(50) [unique]
+  valor decimal(15,2)
+  concepto text
+  estado enum('pendiente_alcalde','aprobada_alcalde','rechazada_alcalde','validando_fondos','fondos_disponibles','sin_fondos','pagada') [default: 'pendiente_alcalde']
+  creado_por bigint [ref: > users.id]
+  alcalde_id bigint [ref: > users.id]
+  tiene_fondos boolean
+  observaciones text
+  fecha_aprobacion_alcalde timestamp
+  fecha_validacion_fondos timestamp
+  fecha_pago timestamp
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table pagos {
+  id bigint [pk, increment]
+  orden_pago_id bigint [ref: > ordenes_pago.id]
+  cuenta_cobro_id bigint [ref: > cuentas_cobro.id]
+  numero_comprobante varchar(100) [unique]
+  valor_pagado decimal(15,2)
+  metodo_pago varchar(100)
+  archivo_comprobante varchar(255)
+  observaciones text
+  fecha_pago date
+  procesado_por bigint [ref: > users.id]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table cuentas_por_pagar {
+  id bigint [pk, increment]
+  orden_pago_id bigint [ref: > ordenes_pago.id]
+  cuenta_cobro_id bigint [ref: > cuentas_cobro.id]
+  contratista_id bigint [ref: > users.id]
+  numero_cuenta_pagar varchar(50) [unique]
+  valor_pendiente decimal(15,2)
+  estado enum('pendiente','pagada_parcial','pagada_total','cancelada') [default: 'pendiente']
+  fecha_estimada_pago date
+  motivo text
+  observaciones text
+  creado_por bigint [ref: > users.id]
+  created_at timestamp
+  updated_at timestamp
+  deleted_at timestamp
+}
+
+Table historial_estados {
+  id bigint [pk, increment]
+  modelo_tipo varchar(255)
+  modelo_id bigint
+  estado_anterior varchar(100)
+  estado_nuevo varchar(100)
+  observaciones text
+  usuario_id bigint [ref: > users.id]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table permissions {
+  id bigint [pk, increment]
+  name varchar(255)
+  guard_name varchar(255)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table roles {
+  id bigint [pk, increment]
+  name varchar(255)
+  guard_name varchar(255)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table model_has_permissions {
+  permission_id bigint [ref: > permissions.id]
+  model_type varchar(255)
+  model_id bigint
+}
+
+Table model_has_roles {
+  role_id bigint [ref: > roles.id]
+  model_type varchar(255)
+  model_id bigint
+}
+
+Table role_has_permissions {
+  permission_id bigint [ref: > permissions.id]
+  role_id bigint [ref: > roles.id]
+}
+
+// Additional Laravel tables (optional, can be removed if not needed)
+Table password_reset_tokens {
+  email varchar(255) [pk]
+  token varchar(255)
+  created_at timestamp
+}
+
+Table failed_jobs {
+  id bigint [pk, increment]
+  uuid varchar(255) [unique]
+  connection text
+  queue text
+  payload longtext
+  exception longtext
+  failed_at timestamp [default: current_timestamp]
+}
+
+Table personal_access_tokens {
+  id bigint [pk, increment]
+  tokenable_type varchar(255)
+  tokenable_id bigint
+  name varchar(255)
+  token varchar(64) [unique]
+  abilities text
+  last_used_at timestamp
+  expires_at timestamp
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table cache {
+  key varchar(255) [pk]
+  value mediumtext
+  expiration int
+}
+
+Table cache_locks {
+  key varchar(255) [pk]
+  owner varchar(255)
+  expiration int
+}
+
+Table jobs {
+  id bigint [pk, increment]
+  queue varchar(255)
+  payload longtext
+  attempts tinyint
+  reserved_at int
+  available_at int
+  created_at int
+}
+
+Table job_batches {
+  id varchar(255) [pk]
+  name varchar(255)
+  total_jobs int
+  pending_jobs int
+  failed_jobs int
+  failed_job_ids longtext
+  options mediumtext
+  cancelled_at int
+  created_at int
+  finished_at int
+}
+
+Table sessions {
+  id varchar(255) [pk]
+  user_id bigint [ref: > users.id]
+  ip_address varchar(45)
+  user_agent text
+  payload longtext
+  last_activity int
+}

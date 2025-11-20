@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2024-01-01T00:00:00.000Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36" etag="hash" version="15.8.7" type="device">
+  <diagram id="diagram1" name="Database Schema">
+    <mxGraphModel dx="1000" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Users Table -->
+        <mxCell id="users" value="users<br/>id (PK)<br/>nombre<br/>apellido<br/>email (UQ)<br/>email_verified_at<br/>password<br/>activo<br/>last_login<br/>remember_token<br/>created_at<br/>updated_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#dae8fc;strokeColor=#6c8ebf;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="40" width="180" height="200" as="geometry"/>
+        </mxCell>
+
+        <!-- Contratos Table -->
+        <mxCell id="contratos" value="contratos<br/>id (PK)<br/>contratista_id (FK)<br/>nombre<br/>valor<br/>descripcion<br/>archivo_contrato<br/>estado<br/>motivo_rechazo<br/>supervisor_id (FK)<br/>fecha_aprobacion<br/>fecha_rechazo<br/>created_at<br/>updated_at<br/>deleted_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#d5e8d4;strokeColor=#82b366;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="280" y="40" width="200" height="220" as="geometry"/>
+        </mxCell>
+
+        <!-- Actividades Table -->
+        <mxCell id="actividades" value="actividades<br/>id (PK)<br/>contrato_id (FK)<br/>nombre<br/>descripcion<br/>fecha_limite<br/>estado<br/>archivo_evidencia<br/>observaciones_supervisor<br/>creado_por (FK)<br/>fecha_completada<br/>fecha_aprobada<br/>fecha_rechazada<br/>created_at<br/>updated_at<br/>deleted_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#fff2cc;strokeColor=#d6b656;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="520" y="40" width="220" height="240" as="geometry"/>
+        </mxCell>
+
+        <!-- Cuentas Cobro Table -->
+        <mxCell id="cuentas_cobro" value="cuentas_cobro<br/>id (PK)<br/>contrato_id (FK)<br/>actividad_id (FK)<br/>contratista_id (FK)<br/>numero_cuenta (UQ)<br/>nombre<br/>descripcion<br/>valor<br/>archivo_evidencia<br/>archivo_informe_cumplimiento<br/>estado<br/>motivo_rechazo<br/>supervisor_id (FK)<br/>fecha_aprobacion_supervisor<br/>fecha_rechazo_supervisor<br/>fecha_aprobacion_alcalde<br/>fecha_pago<br/>created_at<br/>updated_at<br/>deleted_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f8cecc;strokeColor=#b85450;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="300" width="240" height="280" as="geometry"/>
+        </mxCell>
+
+        <!-- Ordenes Pago Table -->
+        <mxCell id="ordenes_pago" value="ordenes_pago<br/>id (PK)<br/>cuenta_cobro_id (FK)<br/>numero_orden (UQ)<br/>valor<br/>concepto<br/>estado<br/>creado_por (FK)<br/>alcalde_id (FK)<br/>tiene_fondos<br/>observaciones<br/>fecha_aprobacion_alcalde<br/>fecha_validacion_fondos<br/>fecha_pago<br/>created_at<br/>updated_at<br/>deleted_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e1d5e7;strokeColor=#9673a6;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="320" y="300" width="220" height="260" as="geometry"/>
+        </mxCell>
+
+        <!-- Pagos Table -->
+        <mxCell id="pagos" value="pagos<br/>id (PK)<br/>orden_pago_id (FK)<br/>cuenta_cobro_id (FK)<br/>numero_comprobante (UQ)<br/>valor_pagado<br/>metodo_pago<br/>archivo_comprobante<br/>observaciones<br/>fecha_pago<br/>procesado_por (FK)<br/>created_at<br/>updated_at<br/>deleted_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#ffe6cc;strokeColor=#d79b00;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="580" y="300" width="220" height="240" as="geometry"/>
+        </mxCell>
+
+        <!-- Cuentas por Pagar Table -->
+        <mxCell id="cuentas_por_pagar" value="cuentas_por_pagar<br/>id (PK)<br/>orden_pago_id (FK)<br/>cuenta_cobro_id (FK)<br/>contratista_id (FK)<br/>numero_cuenta_pagar (UQ)<br/>valor_pendiente<br/>estado<br/>fecha_estimada_pago<br/>motivo<br/>observaciones<br/>creado_por (FK)<br/>created_at<br/>updated_at<br/>deleted_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="40" y="620" width="240" height="240" as="geometry"/>
+        </mxCell>
+
+        <!-- Historial Estados Table -->
+        <mxCell id="historial_estados" value="historial_estados<br/>id (PK)<br/>modelo_tipo<br/>modelo_id<br/>estado_anterior<br/>estado_nuevo<br/>observaciones<br/>usuario_id (FK)<br/>created_at<br/>updated_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="320" y="620" width="200" height="180" as="geometry"/>
+        </mxCell>
+
+        <!-- Permissions Tables -->
+        <mxCell id="permissions" value="permissions<br/>id (PK)<br/>name<br/>guard_name<br/>created_at<br/>updated_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="580" y="620" width="160" height="120" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="roles" value="roles<br/>id (PK)<br/>name<br/>guard_name<br/>created_at<br/>updated_at" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#f5f5f5;strokeColor=#666666;horizontalStack=0;resizeParent=1;resizeLast=0;collapsible=1;marginBottom=0;" parent="1" vertex="1">
+          <mxGeometry x="580" y="780" width="160" height="120" as="geometry"/>
+        </mxCell>
+
+        <!-- Relationships -->
+        <!-- Users to Contratos -->
+        <mxCell id="edge1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="users" target="contratos" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Contratos to Actividades -->
+        <mxCell id="edge2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="contratos" target="actividades" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Users to Actividades (creado_por) -->
+        <mxCell id="edge3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" parent="1" source="users" target="actividades" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Contratos to Cuentas Cobro -->
+        <mxCell id="edge4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" parent="1" source="contratos" target="cuentas_cobro" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Actividades to Cuentas Cobro -->
+        <mxCell id="edge5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;" parent="1" source="actividades" target="cuentas_cobro" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Users to Cuentas Cobro (contratista_id) -->
+        <mxCell id="edge6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;" parent="1" source="users" target="cuentas_cobro" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Users to Cuentas Cobro (supervisor_id) -->
+        <mxCell id="edge7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;dashed=1;" parent="1" source="users" target="cuentas_cobro" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Cuentas Cobro to Ordenes Pago -->
+        <mxCell id="edge8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="cuentas_cobro" target="ordenes_pago" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Users to Ordenes Pago (creado_por) -->
+        <mxCell id="edge9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;dashed=1;" parent="1" source="users" target="ordenes_pago" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Users to Ordenes Pago (alcalde_id) -->
+        <mxCell id="edge10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;dashed=1;" parent="1" source="users" target="ordenes_pago" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Ordenes Pago to Pagos -->
+        <mxCell id="edge11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" parent="1" source="ordenes_pago" target="pagos" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Cuentas Cobro to Pagos -->
+        <mxCell id="edge12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" parent="1" source="cuentas_cobro" target="pagos" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Users to Pagos (procesado_por) -->
+        <mxCell id="edge13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;dashed=1;" parent="1" source="users" target="pagos" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Ordenes Pago to Cuentas por Pagar -->
+        <mxCell id="edge14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.2;entryDx=0;entryDy=0;" parent="1" source="ordenes_pago" target="cuentas_por_pagar" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Cuentas Cobro to Cuentas por Pagar -->
+        <mxCell id="edge15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="cuentas_cobro" target="cuentas_por_pagar" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Users to Cuentas por Pagar (contratista_id) -->
+        <mxCell id="edge16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.7;entryY=0;entryDx=0;entryDy=0;" parent="1" source="users" target="cuentas_por_pagar" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Users to Cuentas por Pagar (creado_por) -->
+        <mxCell id="edge17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.9;entryY=0;entryDx=0;entryDy=0;dashed=1;" parent="1" source="users" target="cuentas_por_pagar" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Users to Historial Estados -->
+        <mxCell id="edge18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="users" target="historial_estados" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Permissions to Roles (many-to-many) -->
+        <mxCell id="edge19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;endArrow=none;startArrow=none;" parent="1" source="permissions" target="roles" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
